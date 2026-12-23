@@ -1,0 +1,32 @@
+---
+# Built by Jekyll. Pages switched off in pages.json are left out, and so are
+# the pieces in writing/ and the blog posts when Writing or Blog is off.
+# A new top-level page needs its name in the list below.
+layout: null
+permalink: /sitemap.xml
+---
+{%- capture flags -%}{% include_relative pages.json %}{%- endcapture -%}
+{%- assign flags = flags | strip_newlines | remove: " " -%}
+{%- assign names = "film,photography,music,services,about,contact,writing,blog" | split: "," -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ site.url }}/</loc></url>
+{%- for name in names -%}
+{%- capture off -%}"{{ name }}":false{%- endcapture -%}
+{%- unless flags contains off %}
+  <url><loc>{{ site.url }}/{{ name }}.html</loc></url>
+{%- endunless -%}
+{%- endfor -%}
+{%- unless flags contains '"writing":false' -%}
+{%- for file in site.static_files -%}
+{%- if file.extname == ".html" and file.path contains "/writing/" %}
+  <url><loc>{{ site.url }}{{ file.path }}</loc></url>
+{%- endif -%}
+{%- endfor -%}
+{%- endunless -%}
+{%- unless flags contains '"blog":false' -%}
+{%- for post in site.posts %}
+  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ post.date | date_to_xmlschema }}</lastmod></url>
+{%- endfor -%}
+{%- endunless %}
+</urlset>

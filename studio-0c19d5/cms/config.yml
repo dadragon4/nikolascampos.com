@@ -66,6 +66,7 @@ collections:
         required: false
         fields:
           - { name: src, label: Photo, widget: image }
+          - { name: alt, label: "Description (for screen readers)", widget: string, required: false }
           - { name: caption, label: "Caption (optional)", widget: string, required: false }
       - { name: body, label: Post, widget: markdown }
 
@@ -89,6 +90,7 @@ collections:
         required: false
         fields:
           - { name: src, label: Photo, widget: image }
+          - { name: alt, label: "Description (for screen readers)", widget: string, required: false }
           - { name: caption, label: "Caption (optional)", widget: string, required: false }
       - { name: body, label: Post, widget: markdown }
 

@@ -84,7 +84,7 @@ header.site {
     align-items: center;
     margin-bottom: 1.5rem;
 }
-header.site > :not(h1, .view-switch, .nav-toggle) { grid-column: 1 / -1; }
+header.site > :not(.site-name, .view-switch, .nav-toggle) { grid-column: 1 / -1; }
 /* Pages switched off in the admin (pages.json) */
 nav.site a[hidden], .sitemap li[hidden], [data-latest][hidden] { display: none !important; }
 
@@ -186,19 +186,19 @@ p.welcome {
     .ticker-items li:last-child::after { content: none; }
     .ticker { padding: 0.9rem 0; }
 }
-header.site h1 {
+header.site .site-name {
     font-size: 1.9rem;
     font-weight: 400;
     letter-spacing: 0.01em;
     margin: 0 0 0.35rem;
 }
-header.site h1 a {
+header.site .site-name a {
     color: inherit;
     text-decoration: none;
     text-decoration-thickness: 1px;
     text-underline-offset: 5px;
 }
-header.site h1 a:hover { text-decoration-line: underline; }
+header.site .site-name a:hover { text-decoration-line: underline; }
 header.site p.tagline {
     margin: 0 0 1.5rem;
     color: var(--ink-soft);
@@ -267,7 +267,7 @@ hr.rule {
     margin: 0 0 2.5rem;
 }
 
-h2.section-label {
+.section-label {
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
     font-size: 0.7rem;
     letter-spacing: 0.14em;
@@ -370,7 +370,7 @@ p.intro {
     font-size: 0.98rem;
 }
 
-article.post h2.post-title {
+article.post .post-title {
     font-size: 1.6rem;
     font-weight: 400;
     margin: 0 0 0.4rem;
@@ -465,8 +465,8 @@ footer.site .sitemap h2 {
     color: var(--ink-soft);
 }
 footer.site .sitemap ul { list-style: none; margin: 0; padding: 0; }
-footer.site .sitemap li { margin: 0.3rem 0; }
-footer.site .sitemap a { color: var(--ink); text-decoration: none; }
+/* Links are padded blocks, so they're easy to tap (about 44px tall on phones) */
+footer.site .sitemap a { display: inline-block; padding: 0.3rem 0; color: var(--ink); text-decoration: none; }
 footer.site .sitemap a:hover { text-decoration: underline; }
 footer.site p { margin: 0; }
 
@@ -474,7 +474,7 @@ footer.site p { margin: 0; }
 ul.services { list-style: none; margin: 2rem 0; padding: 0; }
 ul.services li { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
 ul.services li:last-child { border-bottom: 1px solid var(--rule); }
-ul.services h4 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+ul.services h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
 ul.services p { margin: 0; color: var(--ink-soft); }
 .services-heading {
     margin: 2.5rem 0 0;
@@ -569,6 +569,7 @@ p.contact-email { font-size: 1.25rem; margin: 1.5rem 0; overflow-wrap: anywhere;
     ul.index time { padding-top: 0; }
     hr.rule { margin-bottom: 2.25rem; }
     footer.site .sitemap { gap: 1rem; }
+    footer.site .sitemap a { padding: 0.65rem 0; }
     /* Six nav links: tighter gaps keep them on one line on most phones */
     nav.site { column-gap: 0.7rem; }
     /* The Desktop view link is only in the footer site map on phones */

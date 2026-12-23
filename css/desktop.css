@@ -206,7 +206,7 @@ body.dragging iframe { pointer-events: none; }
 /* ---- Site content inside windows ---------------------------------------- */
 .win-body a { color: var(--link); text-decoration: none; }
 .win-body a:hover { text-decoration: underline; }
-.win-body h2.section-label {
+.win-body .section-label {
     margin: 0 0 10px; padding-bottom: 6px;
     border-bottom: 1px solid #d5dfe9;
     font: 600 15px/1.3 var(--ui); color: var(--heading);
@@ -224,7 +224,7 @@ body.dragging iframe { pointer-events: none; }
 /* Services list (cloned from services.html) */
 .win-body ul.services { list-style: none; margin: 12px 0; padding: 0; }
 .win-body ul.services > li { padding: 10px 0; border-bottom: 1px solid #eef2f6; }
-.win-body ul.services h4 { margin: 0 0 2px; font-size: 1em; }
+.win-body ul.services h3 { margin: 0 0 2px; font-size: 1em; }
 .win-body ul.services p { margin: 0; }
 .win-body .services-heading { margin: 18px 0 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5a6b7d; }
 .win-body ul.services.rates > li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
@@ -237,7 +237,7 @@ body.dragging iframe { pointer-events: none; }
 .win-body .post-photos img { margin: 0 auto; }
 .win-body .post-photos figcaption { margin-top: 4px; font-size: 12px; color: #555; text-align: center; }
 /* Apps switched off in the admin (pages.json) */
-#icons li[hidden], .sm-item[hidden] { display: none; }
+#icons li[hidden], .sm-item[hidden], .sm-link[hidden] { display: none; }
 .win-body time { font-size: 12px; color: #6d6d6d; padding-top: 2px; }
 .win-body .entry > a { font-size: 15px; }
 .win-body .excerpt { display: block; margin: 6px 0 0; color: #555; font-size: 13px; }
@@ -432,6 +432,14 @@ body:not(.booting) .boot { opacity: 0; pointer-events: none; }
     .tray-classic { padding: 3px 4px; }
     .startmenu { grid-template-columns: 1fr 120px; }
     .watermark { display: none; }
+}
+
+/* Short screens (a phone on its side): the Start menu scrolls instead of
+   running off the top, and the picture stays inside it. */
+@media (max-height: 640px) {
+    .startmenu { max-height: calc(100vh - var(--taskbar)); max-height: calc(100dvh - var(--taskbar)); overflow-y: auto; }
+    .sm-left { min-height: 0; }
+    .sm-user { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

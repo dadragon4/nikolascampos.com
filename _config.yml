@@ -9,25 +9,6 @@ defaults:
       type: posts
     values:
       layout: post
-  # Keep these out of the sitemap
-  - scope:
-      path: "desktop.html"
-    values:
-      sitemap: false
-  - scope:
-      path: "404.html"
-    values:
-      sitemap: false
-  # Private admin area (secret address; not linked anywhere)
-  - scope:
-      path: "studio-0c19d5"
-    values:
-      sitemap: false
-  # Hidden for now (Oct 31, 2026); remove this to list it again
-  - scope:
-      path: "photography.html"
-    values:
-      sitemap: false
 
 permalink: /blog/:title.html
 
@@ -36,10 +17,6 @@ timezone: America/New_York
 
 # The site's address (used for the sitemap and blog post links in search results).
 url: https://www.nikolascampos.com
-
-# Builds /sitemap.xml automatically, including every blog post.
-plugins:
-  - jekyll-sitemap
 
 # One line break in a post = one line break on the page (like a notes app).
 # A blank line starts a new paragraph.

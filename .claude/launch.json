@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": [".claude/serve.py", "8000"],
       "port": 8000
+    },
+    {
+      "name": "site-windows",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [".claude/serve.py", "8000"],
+      "port": 8000
     }
   ]
 }

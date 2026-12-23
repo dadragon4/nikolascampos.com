@@ -53,6 +53,9 @@ content:
           - name: src
             label: Photo
             type: image
+          - name: alt
+            label: Description (for screen readers)
+            type: string
           - name: caption
             label: Caption (optional)
             type: string
@@ -95,6 +98,9 @@ content:
           - name: src
             label: Photo
             type: image
+          - name: alt
+            label: Description (for screen readers)
+            type: string
           - name: caption
             label: Caption (optional)
             type: string

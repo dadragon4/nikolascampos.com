@@ -12,7 +12,11 @@
   if (GOATCOUNTER && location.hostname.endsWith('nikolascampos.com')) {
     const counter = document.createElement('script');
     counter.async = true;
-    counter.src = 'https://gc.zgo.at/count.js';
+    // A fixed version with an integrity hash: the browser refuses the file if
+    // it ever changes. To update, change both (goatcounter.com/help/countjs-versions).
+    counter.src = 'https://gc.zgo.at/count.v5.js';
+    counter.crossOrigin = 'anonymous';
+    counter.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
     counter.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
     document.head.append(counter);
   }

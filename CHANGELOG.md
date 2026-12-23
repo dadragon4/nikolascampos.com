@@ -6,6 +6,24 @@ All times are U.S. Eastern Time (EDT). Each time is when a change was saved, not
 
 ---
 
+## Wednesday, December 23, 2026
+
+### 2:30 AM — Full checkup and fixes
+
+- **Services** no longer says it's a work in progress.
+- **Sharing:** links to the site now show a preview picture with Niko's name.
+- **Google:** each page's main heading is now its own topic instead of the site name, "Clicking" has a real description, and pages that are switched off also leave the list of pages given to Google.
+- **Desktop view:**
+  - Pages that are switched off now also leave the right side of the Start menu.
+  - The Start menu fits on a phone held sideways.
+  - Closing or minimizing a window keeps the keyboard position.
+  - The corner label no longer says "Prototype".
+- **Phones:** the links at the bottom of each page are easier to tap.
+- **Blog photos** can have a description for screen readers, added in both editors.
+- **Behind the scenes:** the visitor counter is locked to one checked version, and the local preview also works on Windows.
+
+---
+
 ## Saturday, October 31, 2026
 
 ### 10:05 PM — Better Google results

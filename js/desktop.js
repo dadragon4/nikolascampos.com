@@ -16,7 +16,11 @@
   if (GOATCOUNTER && location.hostname.endsWith('nikolascampos.com')) {
     const counter = document.createElement('script');
     counter.async = true;
-    counter.src = 'https://gc.zgo.at/count.js';
+    // A fixed version with an integrity hash: the browser refuses the file if
+    // it ever changes. To update, change both (goatcounter.com/help/countjs-versions).
+    counter.src = 'https://gc.zgo.at/count.v5.js';
+    counter.crossOrigin = 'anonymous';
+    counter.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
     counter.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
     document.head.append(counter);
   }
@@ -113,6 +117,13 @@
         if (main) [...main.children].forEach((n) => frag.append(n.cloneNode(true)));
       }
       frag.querySelectorAll('.ticker, hr.rule').forEach((n) => n.remove());
+      // The desktop has its own h1, so a page's h1 becomes an h2 in a window.
+      frag.querySelectorAll('h1').forEach((h1) => {
+        const h2 = document.createElement('h2');
+        h2.className = h1.className;
+        h2.append(...h1.childNodes);
+        h1.replaceWith(h2);
+      });
       body.replaceChildren(frag);
       if (app.post) {
         const t = $('.post-title', body);
@@ -170,6 +181,8 @@
   }
 
   function minimize(rec) {
+    // Keep the keyboard position: focus moves to the window's taskbar button.
+    if (rec.win.contains(document.activeElement)) rec.task.focus();
     rec.win.hidden = true;
     rec.win.classList.remove('active');
     rec.task.classList.remove('active');
@@ -177,10 +190,16 @@
   }
 
   function closeWin(rec) {
+    const hadFocus = rec.win.contains(document.activeElement);
     rec.win.remove();
     rec.task.remove();
     open.delete(rec.app.id);
-    focusWin(topmost());
+    const next = topmost();
+    focusWin(next);
+    // Keep the keyboard position: next window, else the app's icon, else Start.
+    if (!hadFocus) return;
+    if (next) next.win.focus({ preventScroll: true });
+    else ($('#icons li:not([hidden]) .icon[data-app="' + rec.app.id + '"]') || orb).focus();
   }
 
   function toggleMax(rec) {
@@ -303,7 +322,7 @@
 
   // ---- Desktop icons -------------------------------------------------------
   const iconList = $('#icons');
-  // Each app's icon and Start menu item, so pages.json can show or hide them.
+  // Each app's icon and Start menu entries (both columns), so pages.json can show or hide them.
   const appEls = new Map(APPS.map((app) => [app.id, []]));
   APPS.forEach((app) => {
     const li = document.createElement('li');
@@ -312,6 +331,7 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'icon';
+    btn.dataset.app = app.id;
     btn.innerHTML = `${ICONS[app.icon]}<span></span>`;
     $('span', btn).textContent = app.title;
     // Single click selects, double click opens (like the real thing).
@@ -354,6 +374,8 @@
     b.className = 'sm-link';
     b.textContent = label;
     b.addEventListener('click', () => openApp(appById(id)));
+    b.hidden = !!appById(id).hidden;
+    appEls.get(id).push(b);
     right.append(b);
   });
   const shut = document.createElement('a');
